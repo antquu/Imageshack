@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /noelshack/
+Disallow: /api/
 
 Sitemap: https://imageshack.vercel.app/sitemap.xml

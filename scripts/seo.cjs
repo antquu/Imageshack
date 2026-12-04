@@ -29,6 +29,7 @@ const PAGES = [
   ['/terms', '0.3', 'yearly'],
   ['/privacy', '0.3', 'yearly'],
   ['/thanks', '0.3', 'yearly'],
+  ['/antoineadam', '0.3', 'yearly'],
   ['/sitemap', '0.2', 'yearly'],
 ];
 const aujourdhui = new Date().toISOString().slice(0, 10);
@@ -48,6 +49,7 @@ const robots = `# ImageShack
 User-agent: *
 Allow: /
 Disallow: /noelshack/
+Disallow: /api/
 
 Sitemap: ${SITE}/sitemap.xml
 `;

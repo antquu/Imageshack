@@ -42,8 +42,6 @@ const TYPES = {
 // Same external rewrites as vercel.json
 const PROXYS = [
   [/^\/c\/([a-z0-9]+\.[a-z0-9]+)$/i, 'https://files.catbox.moe/$1'],
-  [/^\/catbox\/api\.php$/, 'https://catbox.moe/user/api.php'],
-pi.php$//d
   [/^\/noelshack\/(envoi\.json|telecharger\.json)/, 'https://www.noelshack.com/$1'],
   [/^\/i\/(.+)/, 'https://image.noelshack.com/fichiers/$1'],
   [/^\/m\/(.+)/, 'https://image.noelshack.com/minis/$1'],
@@ -78,6 +76,30 @@ async function proxy(req, res, target) {
   } catch (e) {
     res.writeHead(502, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ erreurs: ['Local proxy: ' + e.message] }));
+  }
+}
+
+// Same functions as on Vercel: api/<name>.js exports GET / POST / OPTIONS handlers
+async function api(req, res, nom) {
+  let module;
+  try { module = await import(path.join(ROOT, 'api', nom + '.js')); } catch { res.writeHead(404); return res.end('404'); }
+  const handler = module[req.method];
+  if (!handler) { res.writeHead(405); return res.end(); }
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  const avecCorps = req.method !== 'GET' && req.method !== 'HEAD';
+  const request = new Request(`http://${req.headers.host}${req.url}`, {
+    method: req.method,
+    headers: req.headers,
+    body: avecCorps ? Buffer.concat(chunks) : undefined,
+  });
+  try {
+    const r = await handler(request);
+    res.writeHead(r.status, Object.fromEntries(r.headers));
+    res.end(Buffer.from(await r.arrayBuffer()));
+  } catch (e) {
+    res.writeHead(500, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ ok: false, error: e.message }));
   }
 }
 
@@ -122,6 +144,8 @@ http.createServer((req, res) => {
   const [chemin, query = ''] = req.url.split('?');
   // Same relay as middleware.js: the VM download service, with its API key added
   if (chemin === '/youtube/api') return relaisYoutube(req, res);
+  const fonction = /^\/api\/([a-z]+)$/.exec(chemin);
+  if (fonction) return api(req, res, fonction[1]);
   // Ad list built on the fly, so new images in pubs/ show up without a rebuild
   if (chemin === '/pubs/index.json') {
     res.writeHead(200, { 'content-type': TYPES['.json'] });
@@ -135,7 +159,8 @@ http.createServer((req, res) => {
   if (p.startsWith('/v/')) p = '/view';
   if (PAGES_ENVOI.includes(p.replace(/\/+$/, ''))) p = '/index';
   if (p.endsWith('/')) p += 'index';
-  if (!path.extname(p)) p += '.html'; // cleanUrls
+  // cleanUrls: /page serves page.html, or page/index.html for a folder
+  if (!path.extname(p)) p += fs.existsSync(path.join(ROOT, path.normalize(p), 'index.html')) ? '/index.html' : '.html';
   const file = path.join(ROOT, path.normalize(p));
   if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
   servir(res, file);
