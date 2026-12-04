@@ -749,6 +749,49 @@ html[data-langue="en"] [data-l="fr"] { display: none !important; }
 .merci-signature { margin-top: 14px !important; font-style: italic; color: var(--bleu-fonce) !important; }
 .merci-liens { display: flex; align-items: center; gap: 14px; margin: 10px 18px 0; }
 
+/* ---------- Remembering Ant (/antoineadam) ---------- */
+/* No side columns (and so no ads) on this page */
+#contenu.page-souvenir { display: block; }
+.page-souvenir #col-centre { border-right: 0; max-width: 760px; margin: 0 auto; }
+.souvenir { padding: 0 0 22px; text-align: center; }
+.souvenir-tete { padding: 26px 20px 22px; background: linear-gradient(#fff, #f1f6fc); border-bottom: 1px solid var(--bordure); }
+.souvenir-papillon { display: block; margin: 0 auto 8px; opacity: .85; }
+.souvenir-tete h1 { font: 300 40px/1.1 var(--font-titre); color: #222; letter-spacing: -1.2px; margin: 0 0 14px; }
+.souvenir-tete p { margin: 0; font-size: 12px; line-height: 1.6; color: #333; }
+
+/* Ten messages; every 5 s the last one folds up and a new one opens at the top (souvenirs.js).
+   The bottom of the list fades out, the way the last message disappears under the fold. */
+.souvenir-messages {
+  list-style: none;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 18px 16px 0;
+  text-align: left;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 150px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 150px), transparent);
+}
+.souvenir-msg {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .9s ease, opacity .9s ease .25s;
+}
+.souvenir-msg.visible { grid-template-rows: 1fr; opacity: 1; }
+.souvenir-msg.sortie { transition: grid-template-rows .9s ease .35s, opacity .6s ease; }
+.souvenir-msg > div { overflow: hidden; min-height: 0; }
+.souvenir-msg h2 { margin: 18px 0 5px; font: bold 13px/1.3 var(--font); color: #111; }
+.souvenir-msg p { margin: 0; font: 13px/1.65 Arial, Helvetica, sans-serif; color: #333; overflow-wrap: anywhere; }
+.souvenir-msg .souvenir-signature { margin: 8px 0 10px; font-size: 11px; color: #8a8a8a; }
+
+.souvenir-pied { margin: 0 20px; padding-top: 22px; border-top: 1px solid var(--bordure); }
+.souvenir-pied p { margin: 0 0 4px; font-size: 12px; color: #222; line-height: 1.55; }
+.souvenir-pied .souvenir-nom { font: 600 30px/1.1 var(--font-titre); color: #111; letter-spacing: -.8px; margin: 0; }
+.souvenir-pied .souvenir-dates { font: 600 18px/1.3 var(--font-titre); color: #111; letter-spacing: 1px; margin: 4px 0 12px; }
+.souvenir-pied .souvenir-lien { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .souvenir-msg, .souvenir-msg.sortie { transition: none; }
+}
+
 /* ---------- Footer ---------- */
 #pied { background: linear-gradient(#f5f8fc, #e4ecf6); border-top: 1px solid #a9c1de; padding: 10px 12px 18px; font-size: 11px; text-align: center; color: #555; }
 #pied p { margin: 3px 0; }

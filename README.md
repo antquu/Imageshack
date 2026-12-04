@@ -103,6 +103,45 @@ Ad images go in the `pubs/` folder (PNG, JPG, GIF or WEBP, ideally 300x250). At 
 
 The local server builds the list on the fly, so a new image shows up after a simple reload.
 
+### API
+
+Two small Vercel functions give every link at once, as JSON, without going through the page.
+
+**`POST /api/upload`** uploads a file, or the file at a URL, with the same route as the site (Catbox through the VM relay, then NoelShack for images of 4 MB or less):
+
+```bash
+curl -F file=@photo.png https://imageshack.vercel.app/api/upload
+curl -F url=https://example.com/cat.gif https://imageshack.vercel.app/api/upload
+curl -F file=@photo.png "https://imageshack.vercel.app/api/upload?format=text"   # one link per line
+```
+
+The file goes in a `file` field (`multipart/form-data`). A `url` also works as a form field, in a JSON body (`{"url": "..."}`) or as `?url=`. A raw body with an `image/*` or `video/*` content type is accepted too, with an optional `?name=`.
+
+**`GET /api/links?url=...`** gives the links of a file that is already online: a Catbox or NoelShack address, a NoelShack page, or any ImageShack link (`/c/`, `/i/`, `/m/`, `/v/`). Nothing is uploaded.
+
+Both answer:
+
+```json
+{
+  "ok": true,
+  "host": "catbox",
+  "type": "image",
+  "name": "photo.png",
+  "links": {
+    "direct": "https://imageshack.vercel.app/c/4jvgxe.png",
+    "page": "https://imageshack.vercel.app/v/c/4jvgxe.png",
+    "bbcode": "[url=https://imageshack.vercel.app/v/c/4jvgxe.png][img]https://files.catbox.moe/4jvgxe.png[/img][/url]",
+    "html": "<a href=\"https://imageshack.vercel.app/v/c/4jvgxe.png\"><img src=\"https://files.catbox.moe/4jvgxe.png\" alt=\"photo.png\"></a>",
+    "original": "https://files.catbox.moe/4jvgxe.png",
+    "thumbnail": "https://files.catbox.moe/4jvgxe.png"
+  }
+}
+```
+
+Errors come back as `{ "ok": false, "error": "..." }` with a 4xx or 5xx status. CORS is open, so the API can be called from any site.
+
+Limits: Vercel refuses request bodies over 4.5 MB, so bigger files (videos especially) still have to go through the site, which sends them straight to the relay. All API uploads reach the relay from Vercel, so they share its limit of 30 uploads a minute. The relay address can be changed with `CATBOX_RELAY_URL`.
+
 ## Running locally
 
 Node 18 or later is needed (for `fetch` and web streams).
@@ -136,6 +175,8 @@ index.html          home page, also served for /upload-photo, /upload-gif, /uplo
 view.html           viewer page for /v/...
 my-images.html      upload history of the current browser
 thanks.html         thank-you page linked from the "retired" strip
+antoineadam/        "Remembering Ant." page (/antoineadam), messages in souvenirs.js
+api/                upload.js and links.js (the API), _liens.js (shared link builder)
 youtube-downloader.html   YouTube downloader page
 how-it-works.html, help.html, terms.html, privacy.html, sitemap.html, 404.html
 
