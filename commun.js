@@ -112,6 +112,7 @@ ${BANDEAU}
       <li><a href="/help#size">${t('Taille maximale', 'Maximum size')}</a></li>
       <li><a href="/help">${t('Questions fréquentes', 'FAQ')}</a></li>
       <li><a href="/privacy">${t('Vie privée', 'Privacy')}</a></li>
+      <li><a href="/antoineadam"${actif('/antoineadam')}>${t("En souvenir d'Ant", 'Remembering Ant')}</a></li>
       <li><a href="/terms">${t("Conditions d'utilisation", 'Terms of use')}</a></li>
     </ul>
   </div>

@@ -13,8 +13,8 @@
 import { geolocation, next, rewrite } from '@vercel/functions';
 
 export const config = {
-  // Pages, /noelshack/* and /youtube/api: skip proxied files and root assets
-  matcher: '/((?!i/|m/|c/|pubs/|[^/]+\\.(?:css|js|svg|png|jpg|ico|txt|xml|json)$).*)',
+  // Pages, /noelshack/* and /youtube/api: skip proxied files, API functions and root assets
+  matcher: '/((?!i/|m/|c/|pubs/|api/|[^/]+\\.(?:css|js|svg|png|jpg|ico|txt|xml|json)$).*)',
 };
 
 const NOELSHACK = {
