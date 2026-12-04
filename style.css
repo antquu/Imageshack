@@ -750,6 +750,9 @@ html[data-langue="en"] [data-l="fr"] { display: none !important; }
 .merci-liens { display: flex; align-items: center; gap: 14px; margin: 10px 18px 0; }
 
 /* ---------- Remembering Ant (/antoineadam) ---------- */
+/* No side columns (and so no ads) on this page */
+#contenu.page-souvenir { display: block; }
+.page-souvenir #col-centre { border-right: 0; max-width: 760px; margin: 0 auto; }
 .souvenir { padding: 0 0 22px; text-align: center; }
 .souvenir-tete { padding: 26px 20px 22px; background: linear-gradient(#fff, #f1f6fc); border-bottom: 1px solid var(--bordure); }
 .souvenir-papillon { display: block; margin: 0 auto 8px; opacity: .85; }
