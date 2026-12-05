@@ -118,6 +118,45 @@ ${BANDEAU}
   </div>
 </div>`;
 
+  // Sponsored links (left column). "url" is the displayed address, "href" the real destination.
+  const ANNONCES = [
+    {
+      href: GRELINES, url: 'www.grelines.fr',
+      titre: ['GreLines : horaires en direct', 'GreLines: live timetables'],
+      txt: ['Bus, tram, TER, vélos. Tous vos transports sur un seul écran. Gratuit !', 'Bus, tram, trains, bikes. All your transport on one screen. Free!'],
+    },
+    {
+      href: 'https://googlant.vercel.app/', url: 'googlant.fr',
+      titre: ['Googlant : LE moteur de recherche ultime', 'Googlant: THE ultimate search engine'],
+      txt: ["Cherchez. Trouvez. Évoluez. Le Web n'a jamais été aussi proche de la perfection. Essayez, vous ne reviendrez jamais en arrière !", 'Search. Find. Evolve. The Web has never been this close to perfection. Try it, there is no going back!'],
+    },
+    {
+      href: 'https://gre-go.app/', url: 'gre-go.app',
+      titre: ['GreGo : Grenoble à portée de main', 'GreGo: Grenoble at your fingertips'],
+      txt: ["Ne ratez plus JAMAIS rien dans l'agglo ! L'appli qui va révolutionner votre quotidien grenoblois. Oui, tout ça.", 'NEVER miss a thing around town again! The app set to revolutionize your Grenoble daily life. Yes, all of it.'],
+    },
+    {
+      href: 'https://modrinth.com/mod/fastimageframe', url: 'fastimageframe.fr',
+      titre: ['FastImageFrame : vos images dans Minecraft', 'FastImageFrame: your images in Minecraft'],
+      txt: ["Affichez N'IMPORTE QUELLE image dans votre monde à la vitesse de l'éclair. Vos murs n'ont jamais été aussi beaux !", 'Display ANY image in your world at lightning speed. Your walls have never looked this good!'],
+    },
+    {
+      href: 'https://github.com/Palmine38/steelseries-oled-screen', url: 'oled-screen.fr',
+      titre: ['OLED Screen : sublimez votre SteelSeries', 'OLED Screen: supercharge your SteelSeries'],
+      txt: ["Transformez le petit écran OLED de votre clavier en véritable tableau de bord de légende. Vos voisins de bureau vont être JALOUX.", 'Turn your keyboard\'s tiny OLED screen into a legendary dashboard. Your desk neighbours will be JEALOUS.'],
+    },
+    {
+      href: 'https://github.com/Palmine38/GPU-Ultimate-OC', url: 'gpu-booster.fr',
+      titre: ['GPU Booster : libérez la bête !', 'GPU Booster: unleash the beast!'],
+      txt: ["Overclockez votre carte graphique comme un pro, en un clic. Plus de FPS, plus de puissance, plus de GLOIRE !", 'Overclock your graphics card like a pro, in one click. More FPS, more power, more GLORY!'],
+    },
+    {
+      href: 'https://github.com/antquu/ExploreFly', url: 'mouche-artificielle.fr',
+      titre: ['ExploreFly : la mouche qui explore tout', 'ExploreFly: the fly that explores everything'],
+      txt: ["Une mouche artificielle, des possibilités infinies. Elle vole, elle explore, elle impressionne. Zzzzz... incroyable !", 'One artificial fly, infinite possibilities. It flies, it explores, it amazes. Bzzzz... incredible!'],
+    },
+  ];
+
   const GAUCHE = `
 <div class="bloc-gauche">
   <h3>&#9656; ${t('Mon ImageShack', 'My ImageShack')}</h3>
@@ -159,11 +198,11 @@ ${BANDEAU}
 </div>
 <div class="bloc-gauche bloc-blanc annonces">
   <p class="annonces-titre">${t('Liens commerciaux', 'Sponsored links')}</p>
-  <a class="annonce" href="${GRELINES}" target="_blank" rel="noopener sponsored">
-    <span class="annonce-titre">${t('GreLines : horaires en direct', 'GreLines: live timetables')}</span>
-    <span class="annonce-txt">${t('Bus, tram, TER, vélos. Tous vos transports sur un seul écran. Gratuit !', 'Bus, tram, trains, bikes. All your transport on one screen. Free!')}</span>
-    <span class="annonce-url">www.grelines.fr</span>
-  </a>
+  ${ANNONCES.map((a) => `<a class="annonce" href="${a.href}" target="_blank" rel="noopener sponsored">
+    <span class="annonce-titre">${t(a.titre[0], a.titre[1])}</span>
+    <span class="annonce-txt">${t(a.txt[0], a.txt[1])}</span>
+    <span class="annonce-url">${a.url}</span>
+  </a>`).join('\n  ')}
 </div>`;
 
   const DROITE = `
