@@ -111,6 +111,7 @@
     ['en', 'What remains', "What remains is not the code or the servers. It is the memories, the friendships and the stories you made room for. Thank you, Ant.", 'Hannah from Leeds'],
     ['fr', 'Au revoir', "Au revoir Ant, et merci. Pour ta passion, ta patience, et tout ce que tu as partagé avec nous.", 'Mathieu de Limoges'],
     ['fr', 'Merci pour la simplicité', "Dans un monde qui va toujours plus vite, tu nous as offert quelque chose de simple et de sincère. Merci Ant, du fond du cœur.", 'Damien d\'Annecy'],
+    ['fr', 'Merci de nous avoir fait une place', "Merci de nous avoir acceptés si vite, d'avoir suivi nos conseils. Merci Antoine du fond du cœur.", 'Frédéric de Sassenage'],
   ];
 
   const VISIBLES = 10;
