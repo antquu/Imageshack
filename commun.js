@@ -9,7 +9,7 @@
   'use strict';
 
   const GITHUB = 'https://github.com/antquu/Imageshack';
-  // Upload statistics for the admin app (admin/), in the ImageShack Supabase project.
+  // Upload statistics for the admin app (github.com/Palmine38/imageshack-soft), in the ImageShack Supabase project.
   // The public key can only call the statistics functions: it reads nothing.
   const STATS = 'https://hwseqppvbkbiiwdakskh.supabase.co/rest/v1/rpc/';
   const STATS_CLE = 'sb_publishable_gaHcUArp0TEVVQxpPL9lWw_ijWgqoSk';

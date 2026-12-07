@@ -44,7 +44,7 @@ browser ──► static site (Vercel)
    │           ├─ /catbox-relay          ──► catbox.moe/user/api.php (upload)
    │           └─ :8443                   YouTube service (yt-dlp): progress and finished files
    │
-   └─────────► Supabase                   upload statistics (database functions, read by the admin app)
+   └─────────► Supabase                   upload statistics (database functions)
 ```
 
 Neither Catbox nor NoelShack sends CORS headers, so the browser cannot read their responses directly. Each one also refuses something about Vercel:
@@ -144,27 +144,15 @@ Errors come back as `{ "ok": false, "error": "..." }` with a 4xx or 5xx status. 
 
 Limits: Vercel refuses request bodies over 4.5 MB, so bigger files (videos especially) still have to go through the site, which sends them straight to the relay. All API uploads reach the relay from Vercel, so they share its limit of 30 uploads a minute. The relay address can be changed with `CATBOX_RELAY_URL`.
 
-### Admin app
+### Upload statistics
 
-`admin/` is a Windows desktop app (WPF, .NET 10) that shows the site's statistics: files uploaded per day, volume, views, time of day, breakdowns (type, host, page, how the file was sent, format, country, language, size), the latest uploads with thumbnails, the most viewed and largest files, and the day's upload errors. Every file can be opened, its links copied, or removed from the statistics.
-
-It looks like a Windows 7 Explorer window: blurred Aero glass frame, caption buttons, back/forward orbs, breadcrumb and search box on the glass, command bar, navigation pane, details pane. On Windows 11 the glass is rebuilt by hand: the window is layered, blurred with `SetWindowCompositionAttribute`, and Windows rounds its corners (which also clips the blur). It has no shadow: one drawn in a second window lagged behind while dragging. Opening, closing and minimizing play the short zoom and fade of Windows 7.
-
-The statistics are kept in a Supabase project (Postgres, Paris region). The site calls three database functions with the project's publishable key:
+The site keeps upload statistics in a Supabase project (Postgres, Paris region), for an admin app that lives in its own repository: [ImageShack Admin](https://github.com/Palmine38/imageshack-soft), a Windows desktop app (WPF) with a Windows 7 Explorer look. The site calls three database functions with the project's publishable key:
 
 - `enregistrer_envoi` for each uploaded file: address at the host, name, size, type, page, how it was sent (file picker, drag and drop, Ctrl+V, URL or API), language and country cookie. It is called from `commun.js`, and from `api/upload.js` for the API.
 - `compter_vue` when a viewer page opens.
 - `compter_incident` when Catbox fails and NoelShack takes over, or when an upload fails.
 
-No IP address or visitor ID is stored. That key cannot read the tables: the app goes through `statistiques`, `fichiers` and `supprimer_envoi`, which check the admin password first (a bcrypt hash in the database, at most 20 wrong attempts a minute). The app asks for the password on first launch and can remember it, encrypted with Windows (DPAPI). `changer_cle` changes it.
-
-```bash
-cd admin
-dotnet run -- --demo                 # made-up data, no database needed
-dotnet publish -c Release            # one ImageShackAdmin.exe, nothing to install
-```
-
-The exe ends up in `admin/bin/Release/net10.0-windows/win-x64/publish/`. The icons in `admin/Images/icones/` are Windows 7 icons by Microsoft (see the `LISEZMOI.txt` file there), not covered by this project's license.
+No IP address or visitor ID is stored. That key cannot read the tables: the admin app goes through other functions that check an admin password first. A failed statistics call never blocks an upload or a page.
 
 ## Running locally
 
@@ -218,7 +206,6 @@ scripts/seo.cjs     generates robots.txt and sitemap.xml at build time
 scripts/pubs.cjs    lists the ad images of pubs/ in pubs/index.json
 pubs/               ad images, plus optional click targets in liens.json
 vm/                 home VM services: Catbox relay and YouTube download service
-admin/              admin app for Windows (WPF): statistics with a Windows 7 look
 ```
 
 ## Known limits
