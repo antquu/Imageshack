@@ -1,0 +1,488 @@
+<!--
+  ImageShack by antquu (github.com/antquu)
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  Windows 7 Explorer pieces: back/forward orbs, address and search boxes on the
+  glass, light command bar, navigation pane, library header, list selection,
+  details pane. Colors sampled from real Windows 7 screenshots.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== Text ===== -->
+    <SolidColorBrush x:Key="Texte.Bleu" Color="#1E395B"/>
+    <SolidColorBrush x:Key="Texte.Gris" Color="#5A6779"/>
+    <SolidColorBrush x:Key="Texte.Lien" Color="#0066CC"/>
+    <SolidColorBrush x:Key="Texte.Groupe" Color="#1E3287"/>
+
+    <!-- ===== Back / forward orbs ===== -->
+    <Style x:Key="Orbe" TargetType="Button">
+        <Setter Property="Width" Value="27"/>
+        <Setter Property="Height" Value="27"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Ellipse x:Name="Anneau" Stroke="#1A3D73" StrokeThickness="1">
+                            <Ellipse.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#6A9BDA" Offset="0"/>
+                                    <GradientStop Color="#2E5FA6" Offset="0.5"/>
+                                    <GradientStop Color="#1C4688" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <Ellipse x:Name="Corps" Margin="2">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush Center="0.5,0.9" GradientOrigin="0.5,1" RadiusX="0.75" RadiusY="0.75">
+                                    <GradientStop Color="#55D2FF" Offset="0"/>
+                                    <GradientStop Color="#2A7BD3" Offset="0.55"/>
+                                    <GradientStop Color="#1E58AE" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <!-- Glossy top half -->
+                        <Path Margin="3,2.5,3,0" VerticalAlignment="Top" Height="11" Stretch="Fill" Data="M0,6 C0,-2 20,-2 20,6 C14,4.6 6,4.6 0,6 Z">
+                            <Path.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#E6FFFFFF" Offset="0"/>
+                                    <GradientStop Color="#40FFFFFF" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Path.Fill>
+                        </Path>
+                        <Path x:Name="Fleche" Fill="White" Stroke="#14336A" StrokeThickness="0.6" Stretch="Uniform" Width="13" Height="11"
+                              Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,1,0,0"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Corps" Property="Fill">
+                                <Setter.Value>
+                                    <RadialGradientBrush Center="0.5,0.9" GradientOrigin="0.5,1" RadiusX="0.8" RadiusY="0.8">
+                                        <GradientStop Color="#8BF2FF" Offset="0"/>
+                                        <GradientStop Color="#3E9BEA" Offset="0.55"/>
+                                        <GradientStop Color="#2368C0" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Corps" Property="Opacity" Value="0.75"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Anneau" Property="Stroke" Value="#7C8CA0"/>
+                            <Setter TargetName="Anneau" Property="Fill">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#F2F5F9" Offset="0"/>
+                                        <GradientStop Color="#B4C1D0" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="Corps" Property="Fill">
+                                <Setter.Value>
+                                    <RadialGradientBrush Center="0.5,0.85" GradientOrigin="0.5,1" RadiusX="0.75" RadiusY="0.75">
+                                        <GradientStop Color="#FFFFFF" Offset="0"/>
+                                        <GradientStop Color="#E6ECF3" Offset="0.6"/>
+                                        <GradientStop Color="#CBD5E1" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="Fleche" Property="Fill" Value="#FBFCFD"/>
+                            <Setter TargetName="Fleche" Property="Stroke" Value="#8494A8"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Boxes on the glass (address, search) ===== -->
+    <Style x:Key="ChampVerre" TargetType="Border">
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#C0485868" Offset="0"/>
+                    <GradientStop Color="#A08A9AAD" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#E6FFFFFF" Offset="0"/>
+                    <GradientStop Color="#D9F4F8FC" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Flat buttons inside the address bar: breadcrumb parts, history arrow, refresh -->
+    <Style x:Key="BoutonAdresse" TargetType="Button">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Padding" Value="4,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Fond" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fond" Property="BorderBrush" Value="#7EB4EA"/>
+                            <Setter TargetName="Fond" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#EAF6FD" Offset="0"/>
+                                        <GradientStop Color="#D9F0FC" Offset="0.5"/>
+                                        <GradientStop Color="#BEE6FD" Offset="0.5"/>
+                                        <GradientStop Color="#A7D9F5" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Fond" Property="BorderBrush" Value="#2C628B"/>
+                            <Setter TargetName="Fond" Property="Background" Value="#B6DDF4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Search box: italic grey hint, magnifier on the right -->
+    <Style x:Key="ChampRecherche" TargetType="TextBox">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="3,0,0,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <TextBlock x:Name="Indice" Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" FontStyle="Italic" Foreground="#6D6D6D"
+                                   VerticalAlignment="Center" Margin="5,0,0,1" IsHitTestVisible="False" Visibility="Collapsed" TextTrimming="CharacterEllipsis"/>
+                        <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Text" Value=""/>
+                                <Condition Property="IsKeyboardFocused" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Indice" Property="Visibility" Value="Visible"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Command bar ===== -->
+    <LinearGradientBrush x:Key="BarreCommandes.Fond" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FAFCFF" Offset="0"/>
+        <GradientStop Color="#EDF3FC" Offset="0.48"/>
+        <GradientStop Color="#E3ECF8" Offset="0.5"/>
+        <GradientStop Color="#DBE6F4" Offset="0.9"/>
+        <GradientStop Color="#E7F0FF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <Style x:Key="BoutonCommande" TargetType="ButtonBase">
+        <Setter Property="Foreground" Value="{StaticResource Texte.Bleu}"/>
+        <Setter Property="Padding" Value="7,0"/>
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Margin" Value="0,0,1,0"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Border x:Name="Exterieur" CornerRadius="3" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+                        <Border x:Name="Interieur" CornerRadius="2" BorderThickness="1" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Exterieur" Property="BorderBrush" Value="#A5BCDA"/>
+                            <Setter TargetName="Interieur" Property="BorderBrush" Value="#B8FFFFFF"/>
+                            <Setter TargetName="Exterieur" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#FDFEFF" Offset="0"/>
+                                        <GradientStop Color="#EDF4FC" Offset="0.48"/>
+                                        <GradientStop Color="#DFEBF9" Offset="0.5"/>
+                                        <GradientStop Color="#D2E3F7" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Exterieur" Property="BorderBrush" Value="#7B97BD"/>
+                            <Setter TargetName="Interieur" Property="BorderBrush" Value="#40FFFFFF"/>
+                            <Setter TargetName="Exterieur" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#C5D8EF" Offset="0"/>
+                                        <GradientStop Color="#D8E6F6" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="ToggleButton.IsChecked" Value="True">
+                            <Setter TargetName="Exterieur" Property="BorderBrush" Value="#8EA8CB"/>
+                            <Setter TargetName="Exterieur" Property="Background" Value="#D6E5F6"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Small black drop-down arrow used after command names -->
+    <Style x:Key="FlecheMenu" TargetType="Path">
+        <Setter Property="Data" Value="M0,0 L7,0 L3.5,4 Z"/>
+        <Setter Property="Fill" Value="#1E395B"/>
+        <Setter Property="Margin" Value="5,1,0,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ===== Navigation pane and list items ===== -->
+    <LinearGradientBrush x:Key="Selection.Survol" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FAFBFD" Offset="0"/>
+        <GradientStop Color="#EBF3FD" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Selection.Active" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#DCEBFC" Offset="0"/>
+        <GradientStop Color="#C1DBFC" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Selection.ActiveSurvol" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#E7F2FD" Offset="0"/>
+        <GradientStop Color="#C4E0FC" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Selection.Inactive" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F8F8F8" Offset="0"/>
+        <GradientStop Color="#E5E5E5" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Windows 7 selection: rounded light-blue box with a white inner line -->
+    <ControlTemplate x:Key="Modele.ElementSelectionnable" TargetType="ContentControl">
+        <Border x:Name="Exterieur" CornerRadius="3" BorderThickness="1" BorderBrush="Transparent" Background="Transparent" Padding="0">
+            <Border x:Name="Interieur" CornerRadius="2" BorderThickness="1" BorderBrush="Transparent">
+                <ContentPresenter Margin="{TemplateBinding Padding}"/>
+            </Border>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Exterieur" Property="BorderBrush" Value="#B8D6FB"/>
+                <Setter TargetName="Exterieur" Property="Background" Value="{StaticResource Selection.Survol}"/>
+                <Setter TargetName="Interieur" Property="BorderBrush" Value="#F2F8FF"/>
+            </Trigger>
+            <Trigger Property="Selector.IsSelected" Value="True">
+                <Setter TargetName="Exterieur" Property="BorderBrush" Value="#84ACDD"/>
+                <Setter TargetName="Exterieur" Property="Background" Value="{StaticResource Selection.Active}"/>
+                <Setter TargetName="Interieur" Property="BorderBrush" Value="#EBF4FD"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="Selector.IsSelected" Value="True"/>
+                    <Condition Property="IsMouseOver" Value="True"/>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Exterieur" Property="BorderBrush" Value="#7DA2CE"/>
+                <Setter TargetName="Exterieur" Property="Background" Value="{StaticResource Selection.ActiveSurvol}"/>
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="Selector.IsSelected" Value="True"/>
+                    <Condition Property="Selector.IsSelectionActive" Value="False"/>
+                    <Condition Property="IsMouseOver" Value="False"/>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Exterieur" Property="BorderBrush" Value="#D9D9D9"/>
+                <Setter TargetName="Exterieur" Property="Background" Value="{StaticResource Selection.Inactive}"/>
+                <Setter TargetName="Interieur" Property="BorderBrush" Value="#FAFAFA"/>
+            </MultiTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="ElementNav" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="4,1,6,1"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template" Value="{StaticResource Modele.ElementSelectionnable}"/>
+    </Style>
+
+    <Style x:Key="ElementListe" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="4"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template" Value="{StaticResource Modele.ElementSelectionnable}"/>
+    </Style>
+
+    <Style x:Key="ElementDetails" TargetType="ListViewItem">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Padding" Value="0,1"/>
+        <Setter Property="Margin" Value="1,0"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <Border x:Name="Exterieur" CornerRadius="3" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+                        <Border x:Name="Interieur" CornerRadius="2" BorderThickness="1" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+                            <GridViewRowPresenter Columns="{TemplateBinding GridView.ColumnCollection}" VerticalAlignment="Center"/>
+                        </Border>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Exterieur" Property="BorderBrush" Value="#B8D6FB"/>
+                            <Setter TargetName="Exterieur" Property="Background" Value="{StaticResource Selection.Survol}"/>
+                            <Setter TargetName="Interieur" Property="BorderBrush" Value="#F2F8FF"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Exterieur" Property="BorderBrush" Value="#84ACDD"/>
+                            <Setter TargetName="Exterieur" Property="Background" Value="{StaticResource Selection.Active}"/>
+                            <Setter TargetName="Interieur" Property="BorderBrush" Value="#EBF4FD"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="True"/>
+                                <Condition Property="Selector.IsSelectionActive" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Exterieur" Property="BorderBrush" Value="#D9D9D9"/>
+                            <Setter TargetName="Exterieur" Property="Background" Value="{StaticResource Selection.Inactive}"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Navigation pane group title (Favorites, Libraries...) -->
+    <Style x:Key="TitreNav" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#1E395B"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ===== Library header ===== -->
+    <LinearGradientBrush x:Key="Bandeau.Fond" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#E9F0F8" Offset="0"/>
+        <GradientStop Color="#E0E9F4" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Group header of Explorer ("Disques durs (2)"): blue text and a fading line -->
+    <Style x:Key="EnteteGroupe" TargetType="ContentControl">
+        <Setter Property="Margin" Value="0,10,0,6"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{TemplateBinding Content}" Foreground="{StaticResource Texte.Groupe}" FontSize="12.5" Margin="2,0,8,0" VerticalAlignment="Center"/>
+                        <Rectangle Grid.Column="1" Height="1" VerticalAlignment="Center" Margin="0,2,0,0">
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#A5BCDA" Offset="0"/>
+                                    <GradientStop Color="#00A5BCDA" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Capacity bar of the "Computer" window, used for breakdowns -->
+    <Style x:Key="BarreDisque" TargetType="ProgressBar">
+        <Setter Property="Height" Value="13"/>
+        <Setter Property="Maximum" Value="1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Border BorderBrush="#BCBCBC" BorderThickness="1" CornerRadius="1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#E6E6E6" Offset="0"/>
+                                <GradientStop Color="#F4F4F4" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid x:Name="PART_Track">
+                            <Border x:Name="PART_Indicator" HorizontalAlignment="Left" BorderThickness="0,0,1,0" BorderBrush="#2477BC">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#8FD2FA" Offset="0"/>
+                                        <GradientStop Color="#4FB3F0" Offset="0.45"/>
+                                        <GradientStop Color="#2595E2" Offset="0.5"/>
+                                        <GradientStop Color="#3AA6EC" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Details pane ===== -->
+    <LinearGradientBrush x:Key="Details.Fond" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#E7F0FB" Offset="0"/>
+        <GradientStop Color="#F1F6FB" Offset="0.12"/>
+        <GradientStop Color="#F5F9FC" Offset="0.3"/>
+        <GradientStop Color="#F4F8FC" Offset="1"/>
+    </LinearGradientBrush>
+
+    <Style x:Key="EtiquetteDetails" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Texte.Gris}"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="Margin" Value="0,0,6,2"/>
+    </Style>
+    <Style x:Key="ValeurDetails" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Margin" Value="0,0,18,2"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+
+    <!-- Thumbnail frame of Explorer's large icons: thin border and soft shadow -->
+    <Style x:Key="CadreMiniature" TargetType="Border">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="#8E9EAD"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="1"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="4" ShadowDepth="1" Direction="315" Opacity="0.28"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Link-style button (blue text, underline on hover) -->
+    <Style x:Key="Lien" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Texte.Lien}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <TextBlock x:Name="T" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="T" Property="TextDecorations" Value="Underline"/>
+                            <Setter Property="Foreground" Value="#3399FF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

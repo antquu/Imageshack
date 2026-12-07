@@ -1,0 +1,35 @@
+<!--
+  ImageShack by antquu (github.com/antquu)
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  Windows 7 icons (see Images/icones/LISEZMOI.txt for where they come from).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <BitmapImage x:Key="Ico.Etoile" UriSource="pack://application:,,,/Images/icones/etoile.png"/>
+    <BitmapImage x:Key="Ico.Tableau" UriSource="pack://application:,,,/Images/icones/tableau.png"/>
+    <BitmapImage x:Key="Ico.Horloge" UriSource="pack://application:,,,/Images/icones/horloge.png"/>
+    <BitmapImage x:Key="Ico.Bibliotheque" UriSource="pack://application:,,,/Images/icones/bibliotheque.png"/>
+    <BitmapImage x:Key="Ico.Image" UriSource="pack://application:,,,/Images/icones/image.png"/>
+    <BitmapImage x:Key="Ico.Gif" UriSource="pack://application:,,,/Images/icones/gif.png"/>
+    <BitmapImage x:Key="Ico.Video" UriSource="pack://application:,,,/Images/icones/video.png"/>
+    <BitmapImage x:Key="Ico.Graphique" UriSource="pack://application:,,,/Images/icones/graphique.png"/>
+    <BitmapImage x:Key="Ico.Camembert" UriSource="pack://application:,,,/Images/icones/camembert.png"/>
+    <BitmapImage x:Key="Ico.Oeil" UriSource="pack://application:,,,/Images/icones/oeil.png"/>
+    <BitmapImage x:Key="Ico.Disque" UriSource="pack://application:,,,/Images/icones/disque.png"/>
+    <BitmapImage x:Key="Ico.Serveur" UriSource="pack://application:,,,/Images/icones/serveur.png"/>
+    <BitmapImage x:Key="Ico.Globe" UriSource="pack://application:,,,/Images/icones/globe.png"/>
+    <BitmapImage x:Key="Ico.Aide" UriSource="pack://application:,,,/Images/icones/aide.png"/>
+    <BitmapImage x:Key="Ico.Actualiser" UriSource="pack://application:,,,/Images/icones/actualiser.png"/>
+    <BitmapImage x:Key="Ico.Loupe" UriSource="pack://application:,,,/Images/icones/loupe.png"/>
+    <BitmapImage x:Key="Ico.Exporter" UriSource="pack://application:,,,/Images/icones/exporter.png"/>
+    <BitmapImage x:Key="Ico.Cle" UriSource="pack://application:,,,/Images/icones/cle.png"/>
+    <BitmapImage x:Key="Ico.Ok" UriSource="pack://application:,,,/Images/icones/ok.png"/>
+    <BitmapImage x:Key="Ico.Attention" UriSource="pack://application:,,,/Images/icones/attention.png"/>
+    <BitmapImage x:Key="Ico.Erreur" UriSource="pack://application:,,,/Images/icones/erreur.png"/>
+
+    <!-- 48 px icons shown at 16 or 32 px: smooth downscaling -->
+    <Style TargetType="Image">
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality"/>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,7 @@
+These icons are Windows 7 icons by Microsoft, taken from the "Icônes Windows 7"
+pack offered at https://frutiger-aero.fr/icones. They are not covered by the
+GPL license of ImageShack: they belong to Microsoft.
+
+Ces icônes sont des icônes de Windows 7 (Microsoft), tirées du pack « Icônes
+Windows 7 » de https://frutiger-aero.fr/icones. Elles ne sont pas couvertes par la
+licence GPL d'ImageShack : elles appartiennent à Microsoft.

@@ -82,6 +82,7 @@
   }
 
   const l = IS.liens(img);
+  IS.stat('vue', { url: img.url });
   document.title = l.nom + ' - ImageShack';
   $('titre-image').textContent = l.nom;
   $('lien-original').href = l.original;

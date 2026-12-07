@@ -1,0 +1,267 @@
+<!--
+  ImageShack by antquu (github.com/antquu)
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  Windows 7 Aero window frame. Colors measured on real Windows 7 screenshots
+  (default "Sky" glass color, RGB 116 184 252).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:aero="clr-namespace:ImageShackAdmin.Aero">
+
+    <!-- ===== Glass ===== -->
+    <!-- Color layer: about half of the blurred background shows through, as with
+         ColorizationBlurBalance = 49 % on Windows 7 -->
+    <LinearGradientBrush x:Key="Verre.Actif" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#4A8EC6FA" Offset="0"/>
+        <GradientStop Color="#3474B8FC" Offset="0.12"/>
+        <GradientStop Color="#2C74B8FC" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Verre.Inactif" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#66E2EAF2" Offset="0"/>
+        <GradientStop Color="#58D6E0EA" Offset="0.12"/>
+        <GradientStop Color="#52D0DBE6" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Two wide, soft diagonal light bands of the Aero glass -->
+    <LinearGradientBrush x:Key="Verre.Bande" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#00FFFFFF" Offset="0"/>
+        <GradientStop Color="#2EFFFFFF" Offset="0.45"/>
+        <GradientStop Color="#36FFFFFF" Offset="0.55"/>
+        <GradientStop Color="#00FFFFFF" Offset="1"/>
+    </LinearGradientBrush>
+    <DrawingBrush x:Key="Verre.Reflets" TileMode="Tile" Viewport="0,0,760,500" ViewportUnits="Absolute" Stretch="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#00FFFFFF" Geometry="M0,0 H760 V500 H0 Z"/>
+                <GeometryDrawing Brush="{StaticResource Verre.Bande}" Geometry="M60,500 L350,0 L460,0 L170,500 Z"/>
+                <GeometryDrawing Brush="{StaticResource Verre.Bande}" Geometry="M420,500 L710,0 L760,0 L470,500 Z"/>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <!-- Whiter top of the glass -->
+    <LinearGradientBrush x:Key="Verre.Brillance" StartPoint="0,0" EndPoint="0,90" MappingMode="Absolute">
+        <GradientStop Color="#30FFFFFF" Offset="0"/>
+        <GradientStop Color="#10FFFFFF" Offset="0.35"/>
+        <GradientStop Color="#00FFFFFF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- ===== Caption buttons ===== -->
+    <LinearGradientBrush x:Key="Legende.Fond" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#C8F4F8FB" Offset="0"/>
+        <GradientStop Color="#A8E2E9F1" Offset="0.45"/>
+        <GradientStop Color="#9CB9C5D4" Offset="0.48"/>
+        <GradientStop Color="#A6C2CEDD" Offset="0.85"/>
+        <GradientStop Color="#C8DAE6F4" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Legende.Survol" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F0E3F4FC" Offset="0"/>
+        <GradientStop Color="#E8B6E0F7" Offset="0.45"/>
+        <GradientStop Color="#E83E9DDD" Offset="0.48"/>
+        <GradientStop Color="#F03AB0EC" Offset="0.85"/>
+        <GradientStop Color="#F07FD8FF" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Legende.Appui" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F0A9CBE6" Offset="0"/>
+        <GradientStop Color="#F07AA9D2" Offset="0.45"/>
+        <GradientStop Color="#F0245F98" Offset="0.48"/>
+        <GradientStop Color="#F01E73B2" Offset="0.85"/>
+        <GradientStop Color="#F04AA5DC" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Fermer.Fond" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFEBA698" Offset="0"/>
+        <GradientStop Color="#FFD4624F" Offset="0.47"/>
+        <GradientStop Color="#FFC03A25" Offset="0.5"/>
+        <GradientStop Color="#FFC9432A" Offset="0.78"/>
+        <GradientStop Color="#FFDE6A3E" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Fermer.Survol" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF6C3B4" Offset="0"/>
+        <GradientStop Color="#FFF0957C" Offset="0.45"/>
+        <GradientStop Color="#FFE04424" Offset="0.48"/>
+        <GradientStop Color="#FFE8481E" Offset="0.8"/>
+        <GradientStop Color="#FFFFB08C" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Fermer.Appui" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFD49A8E" Offset="0"/>
+        <GradientStop Color="#FFBE6450" Offset="0.45"/>
+        <GradientStop Color="#FF962713" Offset="0.48"/>
+        <GradientStop Color="#FFA3300F" Offset="0.8"/>
+        <GradientStop Color="#FFD26A45" Offset="1"/>
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="Legende.Lueur" Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.65" RadiusY="0.75">
+        <GradientStop Color="#C8C8F4FF" Offset="0"/>
+        <GradientStop Color="#00C8F4FF" Offset="1"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="Fermer.Lueur" Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.6" RadiusY="0.8">
+        <GradientStop Color="#C8FFD27A" Offset="0"/>
+        <GradientStop Color="#00FFD27A" Offset="1"/>
+    </RadialGradientBrush>
+
+    <Style x:Key="Legende.Bouton" TargetType="Button">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="19"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{StaticResource Legende.Fond}"/>
+        <Setter Property="Tag" Value="{StaticResource Legende.Lueur}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="#B35A6A80"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Exterieur" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1" CornerRadius="{Binding (aero:Legende.Coins), RelativeSource={RelativeSource TemplatedParent}}">
+                        <Grid>
+                            <Border x:Name="Lueur" Background="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Opacity="0"
+                                    CornerRadius="{Binding (aero:Legende.Coins), RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Border BorderBrush="#A8FFFFFF" BorderThickness="1"
+                                    CornerRadius="{Binding (aero:Legende.CoinsInterieurs), RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,1,0,0"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Lueur" Property="Opacity" Value="1"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource Legende.Survol}"/>
+                <Setter Property="BorderBrush" Value="#E0143A60"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource Legende.Appui}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Legende.Fermer" TargetType="Button" BasedOn="{StaticResource Legende.Bouton}">
+        <Setter Property="Width" Value="47"/>
+        <Setter Property="Tag" Value="{StaticResource Fermer.Lueur}"/>
+        <Setter Property="Background" Value="{StaticResource Fermer.Fond}"/>
+        <Setter Property="BorderBrush" Value="#B04A2418"/>
+        <Style.Triggers>
+            <!-- Only the active window has a red close button -->
+            <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                <Setter Property="Background" Value="{StaticResource Legende.Fond}"/>
+                <Setter Property="BorderBrush" Value="#B35A6A80"/>
+            </DataTrigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource Fermer.Survol}"/>
+                <Setter Property="BorderBrush" Value="#E0581A0A"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource Fermer.Appui}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Glyphs: white with a dark outline, slightly chunky -->
+    <Style x:Key="Legende.Glyphe" TargetType="Path">
+        <Setter Property="Fill" Value="White"/>
+        <Setter Property="Stroke" Value="#D03B4658"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+    </Style>
+
+    <!-- ===== Window ===== -->
+    <Style TargetType="{x:Type aero:FenetreAero}">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="MinWidth" Value="320"/>
+        <Setter Property="MinHeight" Value="200"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type aero:FenetreAero}">
+                    <Border x:Name="Cadre" CornerRadius="8" BorderThickness="1" BorderBrush="#A01C2833"
+                            Background="{StaticResource Verre.Actif}">
+                        <Grid>
+                            <Border x:Name="Reflets" CornerRadius="7" Background="{StaticResource Verre.Reflets}"/>
+                            <Border x:Name="Brillance" CornerRadius="7" Background="{StaticResource Verre.Brillance}"/>
+                            <Border x:Name="Lisere" CornerRadius="7" BorderThickness="1" BorderBrush="#A6FFFFFF"/>
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="29"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Icon and title with the white glow of Windows 7 -->
+                                <StackPanel x:Name="Titre" Orientation="Horizontal" Margin="7,1,0,0" VerticalAlignment="Center">
+                                    <Image Source="{TemplateBinding Icon}" Width="16" Height="16" Margin="0,0,6,0"
+                                           RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
+                                    <Grid VerticalAlignment="Center">
+                                        <TextBlock Text="{TemplateBinding Title}" Foreground="White" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold">
+                                            <TextBlock.Effect><BlurEffect Radius="9" KernelType="Gaussian"/></TextBlock.Effect>
+                                        </TextBlock>
+                                        <TextBlock Text="{TemplateBinding Title}" Foreground="White" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Opacity="0.85">
+                                            <TextBlock.Effect><BlurEffect Radius="5" KernelType="Gaussian"/></TextBlock.Effect>
+                                        </TextBlock>
+                                        <TextBlock Text="{TemplateBinding Title}" Foreground="Black" FontFamily="Segoe UI" FontSize="12"
+                                                   TextOptions.TextFormattingMode="Display"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel x:Name="Legende" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                            Margin="0,0,7,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                                    <Button x:Name="Reduire" Style="{StaticResource Legende.Bouton}" Width="28" aero:Legende.Coins="0,0,0,4" aero:Legende.CoinsInterieurs="0,0,0,3"
+                                            Command="{x:Static SystemCommands.MinimizeWindowCommand}" ToolTip="Réduire">
+                                        <Path Style="{StaticResource Legende.Glyphe}" Data="M0.5,4.5 H10.5 V7.5 H0.5 Z" Width="11" Height="8"/>
+                                    </Button>
+                                    <Button x:Name="Agrandir" Style="{StaticResource Legende.Bouton}" Margin="-1,0,0,0"
+                                            Command="{x:Static SystemCommands.MaximizeWindowCommand}" ToolTip="Agrandir">
+                                        <Path Style="{StaticResource Legende.Glyphe}" Data="F0 M0.5,0.5 H10.5 V8.5 H0.5 Z M2.5,3.5 H8.5 V6.5 H2.5 Z" Width="11" Height="9"/>
+                                    </Button>
+                                    <Button x:Name="Restaurer" Style="{StaticResource Legende.Bouton}" Margin="-1,0,0,0" Visibility="Collapsed"
+                                            Command="{x:Static SystemCommands.RestoreWindowCommand}" ToolTip="Niveau inférieur">
+                                        <Path Style="{StaticResource Legende.Glyphe}" 
+                                              Data="F0 M3.5,0.5 H10.5 V6.5 H8.5 V2.5 H3.5 Z M0.5,3.5 H7.5 V9.5 H0.5 Z M2.5,5.5 H5.5 V7.5 H2.5 Z" Width="11" Height="10"/>
+                                    </Button>
+                                    <Button x:Name="Fermer" Style="{StaticResource Legende.Fermer}" Margin="-1,0,0,0" aero:Legende.Coins="0,0,4,0" aero:Legende.CoinsInterieurs="0,0,3,0"
+                                            Command="{x:Static SystemCommands.CloseWindowCommand}" ToolTip="Fermer">
+                                        <Path Style="{StaticResource Legende.Glyphe}"
+                                              Data="M0.5,0.5 H3.8 L6,3 L8.2,0.5 H11.5 L7.8,5 L11.5,9.5 H8.2 L6,7 L3.8,9.5 H0.5 L4.2,5 Z" Width="12" Height="10"/>
+                                    </Button>
+                                </StackPanel>
+
+                                <AdornerDecorator Grid.Row="1">
+                                    <ContentPresenter x:Name="Contenu" Margin="7,0,7,7"/>
+                                </AdornerDecorator>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsActive" Value="False">
+                            <Setter TargetName="Cadre" Property="Background" Value="{StaticResource Verre.Inactif}"/>
+                            <Setter TargetName="Cadre" Property="BorderBrush" Value="#7A3A4550"/>
+                            <Setter TargetName="Reflets" Property="Opacity" Value="0.45"/>
+                            <Setter TargetName="Titre" Property="Opacity" Value="0.62"/>
+                        </Trigger>
+                        <Trigger Property="WindowState" Value="Maximized">
+                            <Setter TargetName="Cadre" Property="CornerRadius" Value="0"/>
+                            <Setter TargetName="Cadre" Property="BorderThickness" Value="0"/>
+                            <Setter TargetName="Lisere" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="Contenu" Property="Margin" Value="0"/>
+                            <Setter TargetName="Legende" Property="Margin" Value="0,0,2,0"/>
+                            <Setter TargetName="Agrandir" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="Restaurer" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="AfficherAgrandir" Value="False">
+                            <Setter TargetName="Reduire" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="Agrandir" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="Fermer" Property="Width" Value="43"/>
+                            <Setter TargetName="Fermer" Property="aero:Legende.Coins" Value="0,0,4,4"/>
+                            <Setter TargetName="Fermer" Property="aero:Legende.CoinsInterieurs" Value="0,0,3,3"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

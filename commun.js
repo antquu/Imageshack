@@ -9,6 +9,10 @@
   'use strict';
 
   const GITHUB = 'https://github.com/antquu/Imageshack';
+  // Upload statistics for the admin app (admin/), in the ImageShack Supabase project.
+  // The public key can only call the statistics functions: it reads nothing.
+  const STATS = 'https://hwseqppvbkbiiwdakskh.supabase.co/rest/v1/rpc/';
+  const STATS_CLE = 'sb_publishable_gaHcUArp0TEVVQxpPL9lWw_ijWgqoSk';
   const GRELINES = 'https://grelines.fr/';
   const CLE_HISTO = 'imageshack.historique';
   const CLE_LANGUE = 'imageshack.langue';
@@ -495,6 +499,31 @@ ${BANDEAU}
     });
   }
 
+  // ---------- Statistics for the admin app ----------
+  // envoi: one line per uploaded file; vue: a viewer page was opened; erreur: Catbox
+  // failed and NoelShack took over; echec: the upload failed. No IP or visitor id is stored.
+  function stat(evt, d = {}) {
+    try {
+      const pays = (/(?:^|;\s*)is_pays=([A-Z]{2})/.exec(document.cookie) || [])[1];
+      const appels = {
+        envoi: ['enregistrer_envoi', {
+          p_url: d.url, p_nom: d.nom, p_taille: d.taille, p_mime: d.mime, p_type: d.type,
+          p_source: d.source, p_page: d.page, p_langue: LANGUE, p_pays: pays, p_mini: d.mini,
+        }],
+        vue: ['compter_vue', { p_url: d.url }],
+        erreur: ['compter_incident', { p_quoi: 'erreur' }],
+        echec: ['compter_incident', { p_quoi: 'echec' }],
+      };
+      const [fonction, parametres] = appels[evt] || [];
+      if (!fonction) return;
+      fetch(STATS + fonction, {
+        method: 'POST',
+        headers: { apikey: STATS_CLE, 'content-type': 'application/json' },
+        body: JSON.stringify(parametres),
+      }).catch(() => {});
+    } catch { /* statistics never block the page */ }
+  }
+
   // ---------- Clipboard and toast ----------
   async function copier(texte, msg) {
     if (!texte) return toast(t('Rien à copier pour le moment.', 'Nothing to copy yet.'));
@@ -601,7 +630,7 @@ ${BANDEAU}
   ].join('\n'));
 
   const IS = window.IS = {
-    LANGUE, t,
+    LANGUE, t, stat,
     lireHisto, ajouterHisto, retirerHisto, viderHisto, copierHisto, nbLiens,
     liens, champsLiens, vignette, chargerCommeModem, cheminDe, idCatbox, estVideo, CHEMIN_OK, CATBOX_OK, EXT_VIDEO, copier, toast, echapper,
     envoyerUrl: null,

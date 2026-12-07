@@ -168,6 +168,7 @@
       return { hebergeur: 'catbox', nom: f.name, url, type: video ? 'video' : 'image', vignette, date: Date.now() };
     } catch (e) {
       if (!peutAllerSurNoelShack(f)) throw e;
+      IS.stat('erreur');
       ligne.progres(0);
       ligne.etat(t('Catbox indisponible, envoi sur NoelShack...', 'Catbox unavailable, trying NoelShack...'));
       return envoyerNoelShack(f, (p) => {
@@ -268,7 +269,18 @@
     return null;
   }
 
-  function traiterFichiers(fichiers) {
+  // Page the upload was made from, for the statistics
+  const PAGE = VARIANTES[location.pathname.replace(/\/+$/, '')] ? location.pathname.replace(/\/+$/, '') : '/';
+
+  function statEnvoi(res, source, f) {
+    IS.stat('envoi', {
+      url: res.url, nom: res.nom, type: res.type, mini: res.mini, source, page: PAGE,
+      ...(f ? { taille: f.size, mime: f.type } : {}),
+    });
+  }
+
+  // source: fichier (file picker), glisser (drag and drop) or coller (Ctrl+V)
+  function traiterFichiers(fichiers, source) {
     let lot = Array.from(fichiers);
     if (!lot.length) return;
     if (lot.length > MAX_PAR_LOT) {
@@ -288,8 +300,10 @@
           const res = await envoyer(f, ligne, await vignette);
           ligne.ok(res);
           IS.ajouterHisto(res);
+          statEnvoi(res, source, f);
         } catch (e) {
           ligne.erreur(e.message);
+          IS.stat('echec');
         } finally {
           if (apercu) URL.revokeObjectURL(apercu);
         }
@@ -317,14 +331,17 @@
             date: Date.now(),
           };
         } catch {
+          IS.stat('erreur');
           ligne.etat(t('Catbox indisponible, envoi sur NoelShack...', 'Catbox unavailable, trying NoelShack...'));
           res = await noelshackDepuisUrl(url);
         }
         ligne.ok(res);
         IS.ajouterHisto(res);
+        statEnvoi(res, 'url');
         $('#input-url').value = '';
       } catch (err) {
         ligne.erreur(err.message);
+        IS.stat('echec');
       } finally {
         btn.disabled = false;
       }
@@ -338,7 +355,7 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputFichiers.click(); }
   });
   inputFichiers.addEventListener('change', () => {
-    traiterFichiers(inputFichiers.files);
+    traiterFichiers(inputFichiers.files, 'fichier');
     inputFichiers.value = '';
   });
 
@@ -360,7 +377,7 @@
     e.preventDefault();
     profondeur = 0;
     document.body.classList.remove('glisse');
-    traiterFichiers(e.dataTransfer.files);
+    traiterFichiers(e.dataTransfer.files, 'glisser');
   });
 
   // Paste a screenshot with Ctrl+V
@@ -371,7 +388,7 @@
       const ext = (f.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
       return f.name && f.name !== 'image.png' ? f : new File([f], `capture-${Date.now()}.${ext}`, { type: f.type });
     });
-    if (images.length) { e.preventDefault(); traiterFichiers(images); }
+    if (images.length) { e.preventDefault(); traiterFichiers(images, 'coller'); }
   });
 
   // Upload list actions

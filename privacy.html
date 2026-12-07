@@ -26,12 +26,12 @@
       <h1 class="titre-page"><span data-l="fr">Vie privée</span><span data-l="en">Privacy</span></h1>
 
       <div class="texte cgu" data-l="fr">
-        <p class="maj">Dernière mise à jour : 25 octobre 2026</p>
+        <p class="maj">Dernière mise à jour : 7 décembre 2026</p>
 
         <h2>En bref</h2>
         <ul>
           <li>Pas de compte, pas d'inscription.</li>
-          <li>Pas de statistiques, pas de pisteur, pas de pub ciblée.</li>
+          <li>Des statistiques d'envoi anonymes pour l'administrateur, sans adresse IP ni pisteur, et pas de pub ciblée.</li>
           <li>Un seul cookie, pour choisir la langue.</li>
           <li>Vos images et vidéos sont publiques : n'importe qui avec le lien peut les voir.</li>
         </ul>
@@ -48,6 +48,9 @@
         <p>Quand quelqu'un regarde une vidéo sur sa page ImageShack, elle est lue depuis files.catbox.moe, qui voit donc son adresse IP.</p>
         <p>Les métadonnées de vos photos et vidéos (date de prise de vue, modèle d'appareil, parfois la position GPS) peuvent être envoyées avec le fichier. Pensez à les retirer avant l'envoi si vous ne voulez pas les partager.</p>
 
+        <h2>Les statistiques d'envoi</h2>
+        <p>Pour suivre l'activité du site, ImageShack garde dans une base de données (Supabase, hébergée à Paris) une ligne par fichier envoyé : l'adresse du fichier chez l'hébergeur, son nom, sa taille et son type, la date, la page utilisée et la façon dont il a été envoyé (sélection, glisser-déposer, Ctrl+V, URL ou API), la langue du site et le pays du cookie <code>is_pays</code>. Chaque ouverture d'une page d'image ajoute 1 à son compteur de vues. Aucune adresse IP, aucun identifiant de visiteur ni cookie de suivi n'est enregistré : ces chiffres ne permettent pas de savoir qui a envoyé ou regardé quoi. Seul l'administrateur du site peut les consulter.</p>
+
         <h2>Le YouTube Downloader</h2>
         <p>Le lien que vous collez est envoyé au serveur de téléchargement d'ImageShack, qui va chercher la vidéo sur YouTube. Le fichier est ensuite téléchargé directement depuis ce serveur, puis supprimé au bout de 30 minutes. Aucun historique de vos téléchargements n'est gardé.</p>
 
@@ -59,12 +62,12 @@
       </div>
 
       <div class="texte cgu" data-l="en">
-        <p class="maj">Last updated: October 25, 2026</p>
+        <p class="maj">Last updated: December 7, 2026</p>
 
         <h2>In short</h2>
         <ul>
           <li>No account, no sign-up.</li>
-          <li>No analytics, no trackers, no targeted ads.</li>
+          <li>Anonymous upload statistics for the site's admin, with no IP address or tracker, and no targeted ads.</li>
           <li>A single cookie, to choose the language.</li>
           <li>Your images and videos are public: anyone with the link can see them.</li>
         </ul>
@@ -80,6 +83,9 @@
         <p>The file is sent to Catbox (Catbox LLC, in the United States), or to NoelShack (Webedia) if Catbox doesn't respond, through the site's host, Vercel. Like any web server, these services see your IP address and may keep it in their technical logs. See <a href="https://catbox.moe/legal.php" target="_blank" rel="noopener">Catbox's privacy policy</a> and <a href="https://www.noelshack.com/tos.php" target="_blank" rel="noopener">NoelShack's terms</a> (in French).</p>
         <p>When someone watches a video on its ImageShack page, it is played from files.catbox.moe, which therefore sees their IP address.</p>
         <p>Your photos' and videos' metadata (date taken, camera model, sometimes GPS location) may be sent along with the file. Remove it before uploading if you don't want to share it.</p>
+
+        <h2>Upload statistics</h2>
+        <p>To follow the site's activity, ImageShack keeps one line per uploaded file in a database (Supabase, hosted in Paris): the file's address at the host, its name, size and type, the date, the page used and how it was sent (file picker, drag and drop, Ctrl+V, URL or API), the site language and the country from the <code>is_pays</code> cookie. Each time an image page is opened, its view counter goes up by 1. No IP address, visitor ID or tracking cookie is stored: these figures cannot tell who uploaded or viewed what. Only the site's admin can see them.</p>
 
         <h2>The YouTube Downloader</h2>
         <p>The link you paste is sent to ImageShack's download server, which fetches the video from YouTube. The file is then downloaded straight from that server, and deleted after 30 minutes. No history of your downloads is kept.</p>

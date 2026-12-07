@@ -158,6 +158,24 @@ async function envoyerUrl(url) {
   }
 }
 
+// Upload statistics for the admin app, same Supabase function as the site (commun.js)
+const STATS = 'https://hwseqppvbkbiiwdakskh.supabase.co/rest/v1/rpc/enregistrer_envoi';
+const STATS_CLE = 'sb_publishable_gaHcUArp0TEVVQxpPL9lWw_ijWgqoSk';
+
+async function statistique(resultat, fichier) {
+  try {
+    await fetch(STATS, {
+      method: 'POST',
+      headers: { apikey: STATS_CLE, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        p_url: resultat.url, p_nom: resultat.nom, p_type: resultat.type, p_mini: resultat.mini,
+        p_source: 'api', p_page: 'api', ...(fichier ? { p_taille: fichier.size, p_mime: fichier.type } : {}),
+      }),
+      signal: delai(3),
+    });
+  } catch { /* statistics never fail an upload */ }
+}
+
 export function OPTIONS() {
   return new Response(null, { status: 204, headers: CORS });
 }
@@ -182,6 +200,7 @@ export async function POST(request) {
     }
     const reponse = liens(resultat, origineDe(request));
     if (!reponse) return erreur('The host returned an unexpected link.', 502);
+    await statistique(resultat, fichier);
     return repondre(reponse, request);
   } catch (e) {
     if (e.name === 'TimeoutError') return erreur('The host took too long to answer.', 504);
