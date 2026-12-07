@@ -6,6 +6,8 @@ I wanted to see how far a hosting site could go without a database of its own. I
 
 > Student project, not a commercial service. It depends on Catbox and NoelShack staying up and keeping their current upload endpoints.
 
+**Windows app:** [download ImageShackClient.exe](https://github.com/Palmine38/imageshack-client/releases/latest/download/ImageShackClient.exe), every page of the site in a native desktop app with the Windows 7 Explorer look ([source](https://github.com/Palmine38/imageshack-client)).
+
 ![HTML](https://img.shields.io/badge/HTML-static-e34f26) ![CSS](https://img.shields.io/badge/CSS-handwritten-1572b6) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e) ![Vercel](https://img.shields.io/badge/hosting-Vercel-black) ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 ## Features
